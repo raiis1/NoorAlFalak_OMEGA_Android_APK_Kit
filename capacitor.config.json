@@ -1,0 +1,8 @@
+{
+  "appId": "com.qqcqqc.nooralfalak.omega",
+  "appName": "نور الفلك OMEGA",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#080c18"
+  }
+}
