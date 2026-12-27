@@ -1,19 +1,19 @@
 {
-  "name": "نور الفلك | OMEGA",
-  "short_name": "نور الفلك",
-  "description": "تطبيق الأبراج وحساب الجُمّل وعلم الجفر والأوفاق والاستخارة — حقوق 𝟕𝟕𝟕 夢 (@QQCQQC)",
+  "name": "نور الفلك المتقدم",
+  "short_name": "نور الفلك المتقدم",
+  "description": "نور الفلك المتقدم — للنوراني ظافر العبدالله | تطوير علي 777",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./index.html",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#080c18",
-  "theme_color": "#0b1020",
+  "background_color": "#061116",
+  "theme_color": "#061116",
   "icons": [
     {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ]
