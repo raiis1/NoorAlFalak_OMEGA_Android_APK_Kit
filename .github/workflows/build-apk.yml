@@ -22,19 +22,13 @@ jobs:
           rm -rf android
           npx cap add android
           npx cap sync android
-      - name: Apply Custom Mystical Icon & Exact App Name
+      - name: Apply App Icon & Name Safely
         run: |
-          cp -r android_icons/* android/app/src/main/res/
-          rm -rf android/app/src/main/res/mipmap-anydpi-v26
-          cat << 'XMLEOF' > android/app/src/main/res/values/strings.xml
-          <?xml version='1.0' encoding='utf-8'?>
-          <resources>
-              <string name="app_name">نور الفلك المتقدم</string>
-              <string name="title_activity_main">نور الفلك المتقدم</string>
-              <string name="package_name">com.ali777.nooralfalak.advanced</string>
-              <string name="custom_url_scheme">com.ali777.nooralfalak.advanced</string>
-          </resources>
-          XMLEOF
+          if [ -f "www/icon.png" ]; then
+            python3 -c "import PIL" 2>/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq python3-pil)
+            python3 -c 'import os,glob; from PIL import Image; res="android/app/src/main/res"; im=Image.open("www/icon.png").convert("RGBA"); [os.makedirs(os.path.join(res,f),exist_ok=True) or im.resize((s,s),Image.LANCZOS).save(os.path.join(res,f,"ic_launcher.png")) or im.resize((s,s),Image.LANCZOS).save(os.path.join(res,f,"ic_launcher_round.png")) or im.resize((int(s*1.5),int(s*1.5)),Image.LANCZOS).save(os.path.join(res,f,"ic_launcher_foreground.png")) for f,s in [("mipmap-mdpi",48),("mipmap-hdpi",72),("mipmap-xhdpi",96),("mipmap-xxhdpi",144),("mipmap-xxxhdpi",192)]]; [os.remove(x) for x in glob.glob(os.path.join(res,"mipmap-anydpi-v26","*.xml"))]'
+          fi
+          python3 -c 'open("android/app/src/main/res/values/strings.xml","w",encoding="utf-8").write("<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<resources>\n<string name=\"app_name\">نور الفلك المتقدم</string>\n<string name=\"title_activity_main\">نور الفلك المتقدم</string>\n<string name=\"package_name\">com.ali777.nooralfalak.advanced</string>\n<string name=\"custom_url_scheme\">com.ali777.nooralfalak.advanced</string>\n</resources>\n")'
       - name: Build Debug APK
         working-directory: android
         run: ./gradlew assembleDebug
