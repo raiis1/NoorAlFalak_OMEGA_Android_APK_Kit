@@ -19,13 +19,28 @@ jobs:
       - name: Install Capacitor & Generate Android Project
         run: |
           npm install
-          npx cap add android || true
+          rm -rf android
+          npx cap add android
           npx cap sync android
+      - name: Apply Custom Mystical Icon & Exact App Name
+        run: |
+          cp -r android_icons/* android/app/src/main/res/
+          rm -rf android/app/src/main/res/mipmap-anydpi-v26
+          cat << 'XMLEOF' > android/app/src/main/res/values/strings.xml
+          <?xml version='1.0' encoding='utf-8'?>
+          <resources>
+              <string name="app_name">نور الفلك المتقدم</string>
+              <string name="title_activity_main">نور الفلك المتقدم</string>
+              <string name="package_name">com.ali777.nooralfalak.advanced</string>
+              <string name="custom_url_scheme">com.ali777.nooralfalak.advanced</string>
+          </resources>
+          XMLEOF
       - name: Build Debug APK
         working-directory: android
         run: ./gradlew assembleDebug
-      - name: Upload APK Artifact
-        uses: actions/upload-artifact@v4
+      - name: Rename APK
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk NoorAlFalak_Advanced_v2.apk
+      - uses: actions/upload-artifact@v4
         with:
-          name: NoorAlFalak-OMEGA-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: NoorAlFalak-Advanced-v2-APK
+          path: NoorAlFalak_Advanced_v2.apk
