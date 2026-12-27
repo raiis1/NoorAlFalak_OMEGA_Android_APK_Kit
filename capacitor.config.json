@@ -1,8 +1,8 @@
 {
-  "appId": "com.qqcqqc.nooralfalak.omega",
-  "appName": "نور الفلك OMEGA",
+  "appId": "com.ali777.nooralfalak.advanced",
+  "appName": "نور الفلك المتقدم",
   "webDir": "www",
   "android": {
-    "backgroundColor": "#080c18"
+    "backgroundColor": "#061116"
   }
 }

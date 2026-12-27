@@ -1,7 +1,7 @@
 {
-  "name": "noor-alfalak-omega",
-  "version": "1.0.0",
-  "description": "نور الفلك OMEGA — تطوير 𝟕𝟕𝟕 夢 (@QQCQQC)",
+  "name": "noor-alfalak-advanced",
+  "version": "2.0.0",
+  "description": "نور الفلك المتقدم — للنوراني ظافر العبدالله | تطوير علي 777",
   "scripts": {
     "sync": "npx cap sync android"
   },
